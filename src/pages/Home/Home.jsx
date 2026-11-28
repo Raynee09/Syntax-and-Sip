@@ -1,55 +1,21 @@
 import { Link } from 'react-router-dom'
 import Button from '../../components/Button/Button.jsx'
+import cornerDrip from '../../assets/corner-drip.png'
+import sipDrip    from '../../assets/sip-drip.png'
+import squadDrip  from '../../assets/squad-drip.png'
+import heroImg    from '../../assets/hero.png'
+import cornerImg  from '../../assets/corner.png'
+import sipImg     from '../../assets/sip.jpg'
+import squadImg   from '../../assets/squad.png'
 import './Home.css'
-
-// Static SVG floor map preview for the Space section
-function FloorPreviewSVG() {
-  return (
-    <svg
-      className="space-preview__svg"
-      viewBox="0 0 340 220"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {/* Room outline */}
-      <rect x="8" y="8" width="324" height="204" rx="6"
-        fill="none" stroke="#D1B39C" strokeWidth="1.5" />
-      {/* Bar counter */}
-      <rect x="8" y="8" width="60" height="204" rx="0"
-        fill="#734830" opacity="0.25" />
-      {/* Window zone */}
-      <rect x="68" y="8" width="264" height="28" rx="0"
-        fill="#D1B39C" opacity="0.15" />
-      <text x="140" y="24" fill="#926347" fontSize="8" fontFamily="sans-serif">WINDOW ZONE</text>
-      <text x="16" y="110" fill="#926347" fontSize="7" fontFamily="sans-serif"
-        transform="rotate(-90,16,110)">BAR</text>
-      <text x="180" y="185" fill="#926347" fontSize="8" fontFamily="sans-serif"
-        textAnchor="middle">GROUP TABLES</text>
-      {/* Solo seats — window row */}
-      <circle cx="100" cy="60" r="10" fill="#D1B39C" stroke="#734830" strokeWidth="1" />
-      <circle cx="140" cy="60" r="10" fill="#D1B39C" stroke="#734830" strokeWidth="1" />
-      <circle cx="180" cy="60" r="10" fill="#926347" stroke="#734830" strokeWidth="1" opacity="0.5" />
-      <circle cx="220" cy="60" r="10" fill="#D1B39C" stroke="#734830" strokeWidth="1" />
-      <circle cx="260" cy="60" r="10" fill="#7A8C4F" stroke="#1D0804" strokeWidth="1.5" />
-      <circle cx="300" cy="60" r="10" fill="#D1B39C" stroke="#734830" strokeWidth="1" />
-      {/* Group tables — centre */}
-      <rect x="110" y="110" width="28" height="28" rx="3" fill="#D1B39C" stroke="#734830" strokeWidth="1" />
-      <rect x="160" y="110" width="28" height="28" rx="3" fill="#D1B39C" stroke="#734830" strokeWidth="1" />
-      <rect x="210" y="110" width="28" height="28" rx="3" fill="#1D0804" stroke="#734830" strokeWidth="1" opacity="0.5" />
-      <rect x="260" y="110" width="28" height="28" rx="3" fill="#D1B39C" stroke="#734830" strokeWidth="1" />
-      {/* Bar seats */}
-      <circle cx="40" cy="70" r="8" fill="#D1B39C" stroke="#734830" strokeWidth="1" />
-      <circle cx="40" cy="100" r="8" fill="#D1B39C" stroke="#734830" strokeWidth="1" />
-      <circle cx="40" cy="130" r="8" fill="#926347" stroke="#734830" strokeWidth="1" opacity="0.5" />
-      <circle cx="40" cy="160" r="8" fill="#D1B39C" stroke="#734830" strokeWidth="1" />
-    </svg>
-  )
-}
 
 export default function Home() {
   return (
     <main>
-      {/* ===== HERO ===== */}
+
+      {/* ══════════════════════════════════════════════════════════
+          HERO — LOCKED. Do not modify.
+      ══════════════════════════════════════════════════════════ */}
       <section className="hero" aria-label="Syntax and Sip — homepage hero">
         <div className="hero__content">
           <h1 className="hero__headline">FIND YOUR<br />CORNER.</h1>
@@ -61,221 +27,264 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== TASK 2.1 — BRAND INTRO ===== */}
-      <section className="brand-intro" aria-labelledby="brand-intro-heading">
-        <div className="brand-intro__inner">
-          <p className="brand-intro__quote" id="brand-intro-heading">
-            Not just a café.<br />A place built for<br />how you think.
-          </p>
-          <div className="brand-intro__copy">
-            <p>Syntax &amp; Sip is a smart workspace café built for students, coders, designers, and focused minds. Reserve a seat, customise your order, and work in a space that actually gets it.</p>
-            <p>Real Wi-Fi speeds. Real quiet zones. Real coffee.</p>
+      {/* ══════════════════════════════════════════════════════════
+          SECTION 2 — THREE WAYS TO BELONG
+          Journey cards with drip-edged photographs
+      ══════════════════════════════════════════════════════════ */}
+      <section className="journey" aria-labelledby="journey-heading">
+        <div className="journey__header">
+          <div>
+            <span className="journey__label">THE JOURNEY</span>
+            <h2 className="journey__header-heading" id="journey-heading">
+              THREE WAYS<br />TO BELONG
+            </h2>
           </div>
+          <p className="journey__header-sub">
+            A space to work, fuel to create,<br />and people who get it.
+          </p>
+        </div>
+
+        <div className="journey__grid">
+
+          <article className="journey-card">
+            <div className="journey-card__image">
+              <img src={cornerDrip} alt="Overhead view of a warm café workspace with a laptop and coffee" />
+            </div>
+            <div className="journey-card__content">
+              <h3>FIND YOUR<br />CORNER</h3>
+              <p>Browse the interactive floor map. Filter by power, quiet zones, Wi-Fi speed, and more.</p>
+              <Link to="/space">EXPLORE THE MAP →</Link>
+            </div>
+          </article>
+
+          <article className="journey-card">
+            <div className="journey-card__image">
+              <img src={sipDrip} alt="Five ceramic mugs of latte art arranged on a wooden table" />
+            </div>
+            <div className="journey-card__content">
+              <h3>BUILD<br />YOUR SIP</h3>
+              <p>Customise your drink from base to extras. Watch the price, caffeine, and calories update live.</p>
+              <Link to="/fuel">START BUILDING →</Link>
+            </div>
+          </article>
+
+          <article className="journey-card">
+            <div className="journey-card__image">
+              <img src={squadDrip} alt="Three students laughing together at a café table with laptops and coffee" />
+            </div>
+            <div className="journey-card__content">
+              <h3>STUDY<br />TOGETHER</h3>
+              <p>Create a squad session. Add members, assign orders, and split the bill however works.</p>
+              <Link to="/squad">START A SQUAD →</Link>
+            </div>
+          </article>
+
         </div>
       </section>
 
-      {/* ===== TASK 2.2 — PRODUCT JOURNEY ===== */}
-      <section className="journey" aria-labelledby="journey-heading">
-<section className="journey">
-  <div className="journey__header">
-    <div>
-      <span className="section-label">THE JOURNEY</span>
+      {/* ══════════════════════════════════════════════════════════
+          SECTION 3 — SPACE: CHOOSE YOUR CORNER
+          Espresso bg, editorial split: copy+metrics left, photo right
+      ══════════════════════════════════════════════════════════ */}
+      <section className="space-feat" aria-labelledby="space-feat-heading">
+        <div className="space-feat__inner">
 
-      <h2>
-        THREE WAYS
-        <br />
-        TO BELONG
-      </h2>
-    </div>
-
-    <p>
-      A space to work, fuel to create,
-      <br />
-      and people who get it.
-    </p>
-  </div>
-
-  <div className="journey__grid">
-
-    {/* FIND YOUR CORNER */}
-    <article className="journey-card">
-      <div className="journey-card__image">
-        <img
-          src="/src/assets/journey/corner.jpg"
-          alt="Top view of a café workspace"
-        />
-      </div>
-
-      <div className="journey-card__content">
-        <h3>
-          FIND YOUR
-          <br />
-          CORNER
-        </h3>
-
-        <p>
-          Browse the interactive floor map.
-          Filter by power, quiet zones,
-          Wi-Fi speed, and more.
-        </p>
-
-        <a href="/space">
-          EXPLORE THE MAP →
-        </a>
-      </div>
-    </article>
-
-
-    {/* BUILD YOUR SIP */}
-    <article className="journey-card">
-      <div className="journey-card__image">
-        <img
-          src="/src/assets/journey/sip.jpg"
-          alt="Coffee drinks on a café table"
-        />
-      </div>
-
-      <div className="journey-card__content">
-        <h3>
-          BUILD
-          <br />
-          YOUR SIP
-        </h3>
-
-        <p>
-          Customise your drink from base
-          to extras. Watch the price,
-          caffeine, and calories update live.
-        </p>
-
-        <a href="/fuel">
-          START BUILDING →
-        </a>
-      </div>
-    </article>
-
-
-    {/* STUDY TOGETHER */}
-    <article className="journey-card">
-      <div className="journey-card__image">
-        <img
-          src="/src/assets/journey/squad.jpg"
-          alt="Friends studying together in a café"
-        />
-      </div>
-
-      <div className="journey-card__content">
-        <h3>
-          STUDY
-          <br />
-          TOGETHER
-        </h3>
-
-        <p>
-          Create a squad session.
-          Add members, assign orders,
-          and split the bill however works.
-        </p>
-
-        <a href="/squad">
-          START A SQUAD →
-        </a>
-      </div>
-    </article>
-
-  </div>
-</section>
-      </section>
-
-      {/* ===== TASK 2.3 — SPACE PREVIEW ===== */}
-      <section className="space-preview" aria-labelledby="space-preview-heading">
-        <div className="space-preview__inner">
-          <div className="space-preview__text">
-            <p className="space-preview__label">SPACE</p>
-            <h2 className="space-preview__heading" id="space-preview-heading">
-              Choose your corner.
+          <div className="space-feat__copy">
+            <span className="section-eyebrow">SPACE</span>
+            <h2 className="space-feat__heading" id="space-feat-heading">
+              CHOOSE YOUR<br />CORNER.
             </h2>
-            <p className="space-preview__desc">
+            <p className="space-feat__desc">
               Every seat has live telemetry — Wi-Fi speed, noise level, power availability, and natural light. Filter the map and find exactly what you need before you arrive.
             </p>
-            <div className="space-preview__stats">
-              <span>18 seats</span>
-              <span>6 filters</span>
-              <span>Live telemetry</span>
-            </div>
-            <Link to="/space" className="space-preview__link">Find a seat →</Link>
-          </div>
-          <div className="space-preview__visual" aria-hidden="true">
-            <FloorPreviewSVG />
-          </div>
-        </div>
-      </section>
-
-      {/* ===== TASK 2.4 — FUEL PREVIEW ===== */}
-      <section className="fuel-preview" aria-labelledby="fuel-preview-heading">
-        <div className="fuel-preview__inner">
-          <h2 className="fuel-preview__drink" id="fuel-preview-heading">OATMILK<br />LATTE.</h2>
-          <p className="fuel-preview__metrics">₹180 · 64mg caffeine · 180kcal · 3g protein</p>
-          <Link to="/fuel" className="fuel-preview__link">BUILD YOURS →</Link>
-        </div>
-      </section>
-
-      {/* ===== TASK 2.5 — SQUAD PREVIEW ===== */}
-      <section className="squad-preview" aria-labelledby="squad-preview-heading">
-        <div className="squad-preview__inner">
-          <div className="squad-preview__left">
-            <h2 className="squad-preview__heading" id="squad-preview-heading">STUDY TOGETHER.</h2>
-            <div className="squad-preview__list" role="list">
-              <div className="squad-preview__row" role="listitem">
-                <span className="squad-preview__name">Priya</span>
-                <span className="squad-preview__drink">Oat Latte + Vanilla</span>
-                <span className="squad-preview__amount">₹210</span>
+            <div className="space-feat__metrics">
+              <div className="space-feat__metric">
+                <span className="space-feat__metric-num">18</span>
+                <span className="space-feat__metric-label">SEATS</span>
               </div>
-              <div className="squad-preview__row" role="listitem">
-                <span className="squad-preview__name">Arjun</span>
-                <span className="squad-preview__drink">Cold Brew</span>
-                <span className="squad-preview__amount">₹180</span>
+              <div className="space-feat__metric">
+                <span className="space-feat__metric-num">6</span>
+                <span className="space-feat__metric-label">FILTERS</span>
               </div>
-              <div className="squad-preview__row" role="listitem">
-                <span className="squad-preview__name">Kavya</span>
-                <span className="squad-preview__drink">Matcha + Oat Milk</span>
-                <span className="squad-preview__amount">₹230</span>
-              </div>
-              <div className="squad-preview__total-row">
-                <span className="squad-preview__total-label">Total</span>
-                <span className="squad-preview__total-amount">₹620</span>
+              <div className="space-feat__metric">
+                <span className="space-feat__metric-num">LIVE</span>
+                <span className="space-feat__metric-label">TELEMETRY</span>
               </div>
             </div>
-            <p className="squad-preview__tagline">Split equally? By order? You decide.</p>
-            <Link to="/squad" className="squad-preview__link">Start a squad →</Link>
+            <Button as="link" to="/space" variant="secondary">FIND A SEAT →</Button>
           </div>
-          <div className="squad-preview__right" aria-hidden="true">
-            <p className="squad-preview__big">3 members</p>
-            <p className="squad-preview__big squad-preview__big--amount">₹620</p>
+
+          <div className="space-feat__photo-wrap">
+            <img
+              src={heroImg}
+              alt="Warm café interior with people working, bookshelves and pendant lighting"
+              className="space-feat__photo"
+            />
           </div>
+
         </div>
       </section>
 
-      {/* ===== TASK 2.6 — STORY TEASER ===== */}
-      <section className="story-teaser" aria-labelledby="story-teaser-heading">
-        <div className="story-teaser__inner">
-          <blockquote className="story-teaser__quote" id="story-teaser-heading">
-            "We built Syntax &amp; Sip because we kept working in places that didn't get it."
-          </blockquote>
-          <Link to="/story" className="story-teaser__link">READ OUR STORY →</Link>
+      {/* ══════════════════════════════════════════════════════════
+          SECTION 4 — FUEL: BREW YOUR BRAINPOWER
+          Cinematic split: photo left, espresso bg + copy right
+      ══════════════════════════════════════════════════════════ */}
+      <section className="fuel-feat" aria-labelledby="fuel-feat-heading">
+
+        <div className="fuel-feat__photo-wrap">
+          <img
+            src={sipImg}
+            alt="Overhead view of five ceramic mugs with intricate latte art on a wooden table"
+            className="fuel-feat__photo"
+          />
+        </div>
+
+        <div className="fuel-feat__copy">
+          <span className="section-eyebrow section-eyebrow--light">FUEL</span>
+          <h2 className="fuel-feat__heading" id="fuel-feat-heading">
+            BREW YOUR<br />BRAINPOWER
+          </h2>
+          <p className="fuel-feat__desc">
+            Build your drink from base to extras. Every selection updates your price, caffeine, and calories in real time.
+          </p>
+          <ul className="fuel-feat__menu" aria-label="Available drink bases">
+            <li>ESPRESSO</li>
+            <li>AMERICANO</li>
+            <li>LATTE</li>
+            <li>MATCHA</li>
+            <li>COLD BREW</li>
+          </ul>
+          <Button as="link" to="/fuel" variant="secondary">BUILD YOURS →</Button>
+        </div>
+
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════
+          SECTION 5 — SQUAD: STUDY TOGETHER (Scrapbook)
+          Warm paper bg, large heading + annotations left,
+          Polaroid-style photos right, actual squad data preserved
+      ══════════════════════════════════════════════════════════ */}
+      <section className="squad-scrap" aria-labelledby="squad-scrap-heading">
+        <div className="squad-scrap__inner">
+
+          {/* Left: heading, annotations, order table, CTA */}
+          <div className="squad-scrap__copy">
+            <span className="section-eyebrow">SQUAD</span>
+            <h2 className="squad-scrap__heading" id="squad-scrap-heading">
+              STUDY<br />TOGETHER.
+            </h2>
+
+            {/* Handwritten-style annotation */}
+            <p className="squad-annotation" aria-hidden="true">
+              your crew, your tab ☕
+            </p>
+
+            <div className="squad-scrap__table" role="table" aria-label="Example squad order">
+              <div className="squad-row" role="row">
+                <span className="squad-row__name" role="cell">Priya</span>
+                <span className="squad-row__drink" role="cell">Oat Latte + Vanilla</span>
+                <span className="squad-row__amt"   role="cell">₹210</span>
+              </div>
+              <div className="squad-row" role="row">
+                <span className="squad-row__name" role="cell">Arjun</span>
+                <span className="squad-row__drink" role="cell">Cold Brew</span>
+                <span className="squad-row__amt"   role="cell">₹180</span>
+              </div>
+              <div className="squad-row" role="row">
+                <span className="squad-row__name" role="cell">Kavya</span>
+                <span className="squad-row__drink" role="cell">Matcha + Oat Milk</span>
+                <span className="squad-row__amt"   role="cell">₹230</span>
+              </div>
+              <div className="squad-total" role="row">
+                <span className="squad-total__label" role="cell">TOTAL</span>
+                <span className="squad-total__amt"   role="cell">₹620</span>
+              </div>
+            </div>
+
+            {/* Annotated split phrase */}
+            <p className="squad-split-note" aria-label="Split equally, by order, or custom — you decide.">
+              Split equally? By order? You decide.
+            </p>
+
+            <Link to="/squad" className="squad-scrap__cta">START A SQUAD →</Link>
+          </div>
+
+          {/* Right: Polaroid collage */}
+          <div className="squad-scrap__collage" aria-hidden="true">
+            <div className="squad-polaroid squad-polaroid--a">
+              <img src={squadImg} alt="" className="squad-polaroid__img" />
+              <span className="squad-polaroid__cap">the crew</span>
+            </div>
+            <div className="squad-polaroid squad-polaroid--b">
+              <img src={cornerImg} alt="" className="squad-polaroid__img" />
+              <span className="squad-polaroid__cap">our corner</span>
+            </div>
+            <div className="squad-tape squad-tape--1" />
+            <div className="squad-tape squad-tape--2" />
+          </div>
+
         </div>
       </section>
 
-      {/* ===== TASK 2.6 — FINAL CTA ===== */}
+      {/* ══════════════════════════════════════════════════════════
+          SECTION 6 — OUR STORY
+          Deep coffee-brown editorial split: photo left, copy right
+      ══════════════════════════════════════════════════════════ */}
+      <section className="story-split" aria-labelledby="story-split-heading">
+
+        <div className="story-split__photo-wrap">
+          <img
+            src={cornerImg}
+            alt="Warm café workspace with laptop, notebook and coffee"
+            className="story-split__photo"
+          />
+        </div>
+
+        <div className="story-split__copy">
+          <div className="story-split__eyebrow-row">
+            <span className="section-eyebrow section-eyebrow--light">OUR STORY</span>
+            <span className="story-split__rule" aria-hidden="true" />
+          </div>
+          <h2 className="story-split__heading" id="story-split-heading">
+            BUILT FOR FOCUS,<br />FUELED BY<br />COFFEE.
+          </h2>
+          <p className="story-split__desc">
+            We kept looking for a place where we could settle in for four hours and actually get things done. Not a library. Not a loud bar. Somewhere that understood both the coffee and the code. So we built it.
+          </p>
+          <Link to="/story" className="story-split__cta">READ OUR STORY</Link>
+        </div>
+
+      </section>
+
+      {/* ══════════════════════════════════════════════════════════
+          SECTION 7 — FINAL CTA
+          Cream bg, heading + actions left, overlapping photos right
+      ══════════════════════════════════════════════════════════ */}
       <section className="final-cta" aria-labelledby="final-cta-heading">
         <div className="final-cta__inner">
-          <h2 className="final-cta__heading" id="final-cta-heading">READY TO FIND<br />YOUR CORNER?</h2>
-          <div className="final-cta__actions">
-            <Button as="link" to="/space" variant="primary">BOOK A DESK</Button>
-            <Link to="/fuel" className="final-cta__link">Build your sip →</Link>
+
+          <div className="final-cta__copy">
+            <h2 className="final-cta__heading" id="final-cta-heading">
+              READY TO FIND<br />YOUR CORNER?
+            </h2>
+            <div className="final-cta__actions">
+              <Button as="link" to="/space" variant="primary">BOOK A DESK</Button>
+              <Link to="/fuel" className="final-cta__link">BUILD YOUR SIP →</Link>
+            </div>
           </div>
+
+          <div className="final-cta__photos" aria-hidden="true">
+            <div className="cta-photo cta-photo--back">
+              <img src={squadImg} alt="" />
+            </div>
+            <div className="cta-photo cta-photo--front">
+              <img src={cornerImg} alt="" />
+            </div>
+          </div>
+
         </div>
       </section>
+
     </main>
   )
 }

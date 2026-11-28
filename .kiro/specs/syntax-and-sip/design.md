@@ -190,7 +190,7 @@ All design tokens are defined as CSS custom properties on `:root`. Components ne
 --color-accent:         #7A8C4F;   /* restrained olive — functional states only */
 
 /* Typography scale */
---font-display:         "Waghu WAGHU Bold", serif;
+--font-display:         "Fredoka", sans-serif;
 --font-body:            "Coffee Morning Sans", sans-serif;
 
 --size-display-xl:      clamp(4rem, 10vw, 9rem);
@@ -221,7 +221,7 @@ All design tokens are defined as CSS custom properties on `:root`. Components ne
 
 ### 4.2 Typography
 
-The display font is **"Waghu WAGHU Bold"** — bold, editorial, heavy. It is used for all hero headlines, section titles, pull-quotes, and large label text. The body/UI font is **"Coffee Morning Sans"** — used for all navigation links, prose, form labels, button text, metrics, captions, and supporting UI text. **No font substitutions are permitted per REQ-G-08.**
+The display font is **"Fredoka"** (weight 700, loaded from Google Fonts) — bold, editorial, rounded. It is used for all hero headlines, section titles, pull-quotes, and large label text. The body/UI font is **"Coffee Morning Sans"** (self-hosted) — used for all navigation links, prose, form labels, button text, metrics, captions, and supporting UI text. **No font substitutions are permitted per REQ-G-08.**
 
 Typography usage rules:
 - `--size-display-xl`: hero headline only.

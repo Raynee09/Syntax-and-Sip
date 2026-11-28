@@ -1,0 +1,42 @@
+[33mcommit 471b326217a6504e10f17d9efdd75b98e19eab04[m
+Author: Raynee09 <jindalraynee@gmail.com>
+Date:   Mon Oct 19 15:22:10 2026 +0530
+
+    Syntax & Sip - Phase 1 complete
+
+ .gitignore                                 |   30 [32m+[m
+ .kiro/specs/syntax-and-sip/design.md       | 1071 [32m++++++++++++[m
+ .kiro/specs/syntax-and-sip/requirements.md |  409 [32m+++++[m
+ .kiro/specs/syntax-and-sip/tasks.md        | 1040 [32m++++++++++++[m
+ .kiro/steering/syntax-and-sip.md           |  751 [32m++++++++[m
+ README.md                                  |   16 [32m+[m
+ eslint.config.js                           |   21 [32m+[m
+ index.html                                 |   13 [32m+[m
+ package-lock.json                          | 2535 [32m++++++++++++++++++++++++++++[m
+ package.json                               |   28 [32m+[m
+ public/favicon.svg                         |    1 [32m+[m
+ public/icons.svg                           |   24 [32m+[m
+ src/App.css                                |    1 [32m+[m
+ src/App.jsx                                |   31 [32m+[m
+ src/assets/hero.png                        |  Bin [31m0[m -> [32m2220238[m bytes
+ src/assets/react.svg                       |    1 [32m+[m
+ src/assets/vite.svg                        |    1 [32m+[m
+ src/components/Button/Button.css           |   93 [32m+[m
+ src/components/Button/Button.jsx           |   53 [32m+[m
+ src/components/Footer/Footer.css           |   96 [32m++[m
+ src/components/Footer/Footer.jsx           |   38 [32m+[m
+ src/components/Navbar/Navbar.css           |  191 [32m+++[m
+ src/components/Navbar/Navbar.jsx           |  108 [32m++[m
+ src/index.css                              |    1 [32m+[m
+ src/main.jsx                               |   15 [32m+[m
+ src/pages/Checkout/Checkout.jsx            |    9 [32m+[m
+ src/pages/Fuel/Fuel.jsx                    |    9 [32m+[m
+ src/pages/Home/Home.css                    |  150 [32m++[m
+ src/pages/Home/Home.jsx                    |   21 [32m+[m
+ src/pages/Space/Space.jsx                  |    9 [32m+[m
+ src/pages/Squad/Squad.jsx                  |    9 [32m+[m
+ src/pages/Story/Story.jsx                  |    9 [32m+[m
+ src/styles/global.css                      |  115 [32m++[m
+ src/styles/variables.css                   |   83 [32m+[m
+ vite.config.js                             |    7 [32m+[m
+ 35 files changed, 6989 insertions(+)

@@ -3,13 +3,10 @@
    All CSS custom properties for the application.
    Components must use these variables — never raw values.
    ========================================================================== */
-@font-face {
-  font-family: "Waghu WAGHU Bold";
-  src: url("../assets/fonts/WAGHU-PersonalUse.otf") format("opentype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+
+/* --------------------------------------------------------------------------
+   Body / UI font — Coffee Morning Sans (self-hosted)
+   -------------------------------------------------------------------------- */
 
 @font-face {
   font-family: "Coffee Morning Sans";
@@ -26,6 +23,11 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* Note: Waghu WAGHU Bold @font-face has been removed.
+   The font file is preserved at src/assets/fonts/WAGHU-PersonalUse.otf
+   but is no longer loaded by the application.
+   Display font is now Fredoka (loaded via Google Fonts in index.html). */
 
 :root {
 
@@ -49,14 +51,11 @@
 
   /* --------------------------------------------------------------------------
      Typography
-     NOTE: Font files for "Waghu WAGHU Bold" and "Coffee Morning Sans" have
-     not yet been bundled into the project. These variables point to the exact
-     specified family names. Until the font files are provided and loaded via
-     @font-face rules, the browser will fall back to the generic category
-     (serif / sans-serif). Do NOT treat the fallback as the intended typeface.
+     Display font: Fredoka (weight 700) — loaded from Google Fonts in index.html.
+     Body/UI font: Coffee Morning Sans — self-hosted via @font-face above.
      -------------------------------------------------------------------------- */
 
-  --font-display: "Waghu WAGHU Bold", serif;
+  --font-display: "Fredoka", sans-serif;
   --font-body:    "Coffee Morning Sans", sans-serif;
 
 

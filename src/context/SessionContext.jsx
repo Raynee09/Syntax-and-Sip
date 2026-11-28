@@ -4,10 +4,21 @@ import { exampleSessions } from '../data/squad.js'
 
 const SessionContext = createContext(null)
 
+// Generate a short booking reference
+function generateRef() {
+  return 'SS-' + Math.random().toString(36).toUpperCase().slice(2, 7)
+}
+
 export function SessionProvider({ children }) {
-  const [selectedSeatId, setSelectedSeatId] = useLocalStorage('syntaxsip_seat', null)
-  const [confirmedDrink, setConfirmedDrink]  = useLocalStorage('syntaxsip_drink', null)
-  const [squad, setSquad]                    = useLocalStorage('syntaxsip_squad', null)
+  // Core session state — all persisted in localStorage
+  const [selectedSeatId,  setSelectedSeatId]  = useLocalStorage('syntaxsip_seat',    null)
+  const [bookingDetails,  setBookingDetails]   = useLocalStorage('syntaxsip_booking', null)
+  const [cart,            setCart]             = useLocalStorage('syntaxsip_cart',    [])
+  const [squad,           setSquad]            = useLocalStorage('syntaxsip_squad',   null)
+  // Locally booked seat IDs — seats booked in this session (not from static data)
+  const [locallyBookedIds, setLocallyBookedIds] = useLocalStorage('syntaxsip_booked_ids', [])
+  // Confirmed booking receipt
+  const [receipt,         setReceipt]          = useLocalStorage('syntaxsip_receipt', null)
 
   // ── Seat ──────────────────────────────────────────────────────────────────
   function selectSeat(seatId) {
@@ -16,15 +27,78 @@ export function SessionProvider({ children }) {
 
   function clearSeat() {
     setSelectedSeatId(null)
+    setBookingDetails(null)
   }
 
-  // ── Drink ─────────────────────────────────────────────────────────────────
+  function isSeatLocallyBooked(seatId) {
+    return locallyBookedIds.includes(seatId)
+  }
+
+  // ── Booking details (attached to the selected seat) ───────────────────────
+  // details = { name, phone, date, time, duration }   duration in hours (number)
+  function saveBookingDetails(details) {
+    setBookingDetails(details)
+    // Mark seat as locally booked so the map shows it as unavailable
+    if (selectedSeatId && !locallyBookedIds.includes(selectedSeatId)) {
+      setLocallyBookedIds([...locallyBookedIds, selectedSeatId])
+    }
+  }
+
+  function cancelBooking() {
+    // Release the seat from locally booked list
+    if (selectedSeatId) {
+      setLocallyBookedIds(locallyBookedIds.filter(id => id !== selectedSeatId))
+    }
+    setSelectedSeatId(null)
+    setBookingDetails(null)
+  }
+
+  // ── Drink cart ────────────────────────────────────────────────────────────
+  // Each cart item: { id, drinkConfig, quantity }
+  // id is a unique string per item (baseId + timestamp)
+
+  function addToCart(drinkConfig) {
+    const item = {
+      id: drinkConfig.baseId + '_' + Date.now(),
+      drinkConfig,
+      quantity: 1,
+    }
+    setCart([...cart, item])
+  }
+
+  function removeFromCart(itemId) {
+    setCart(cart.filter(item => item.id !== itemId))
+  }
+
+  function updateCartQty(itemId, qty) {
+    if (qty <= 0) {
+      removeFromCart(itemId)
+      return
+    }
+    setCart(cart.map(item => item.id === itemId ? { ...item, quantity: qty } : item))
+  }
+
+  function clearCart() {
+    setCart([])
+  }
+
+  // Legacy compat — keep single confirmedDrink for FuelBuilder component
+  // We read the first cart item as "confirmedDrink" for the existing builder
+  const confirmedDrink = cart.length > 0 ? cart[0].drinkConfig : null
+
   function confirmDrink(drinkConfig) {
-    setConfirmedDrink(drinkConfig)
+    // Add to cart if cart is empty, otherwise replace first item
+    if (cart.length === 0) {
+      addToCart(drinkConfig)
+    } else {
+      const updated = [...cart]
+      updated[0] = { ...updated[0], drinkConfig }
+      setCart(updated)
+    }
   }
 
   function clearDrink() {
-    setConfirmedDrink(null)
+    clearCart()
   }
 
   // ── Squad ─────────────────────────────────────────────────────────────────
@@ -108,21 +182,51 @@ export function SessionProvider({ children }) {
     setSquad(null)
   }
 
-  // ── Confirm session (clears everything) ───────────────────────────────────
+  // ── Confirm session → produce receipt, clear session data ─────────────────
   function confirmSession() {
+    const ref = generateRef()
+    const newReceipt = {
+      ref,
+      bookingDetails,
+      selectedSeatId,
+      cart: [...cart],
+      squad: squad ? { ...squad } : null,
+      timestamp: new Date().toISOString(),
+    }
+    setReceipt(newReceipt)
+    // Clear session (keep receipt)
     setSelectedSeatId(null)
-    setConfirmedDrink(null)
+    setBookingDetails(null)
+    setCart([])
     setSquad(null)
+    // Keep locallyBookedIds so the seat shows booked on the map
+    return ref
+  }
+
+  function clearReceipt() {
+    setReceipt(null)
+    setLocallyBookedIds([])
   }
 
   const value = {
-    selectedSeatId, selectSeat, clearSeat,
+    // Seat
+    selectedSeatId, selectSeat, clearSeat, cancelBooking,
+    isSeatLocallyBooked, locallyBookedIds,
+    // Booking form
+    bookingDetails, saveBookingDetails,
+    // Cart
+    cart, addToCart, removeFromCart, updateCartQty, clearCart,
+    // Legacy compat for FuelBuilder
     confirmedDrink, confirmDrink, clearDrink,
+    // Squad
     squad, createSession, joinSession,
     addMember, removeMember, updateMemberName,
     updateMemberDrink, updateMemberSeat,
     setSplitMode, setCustomAmount, clearSquad,
+    // Confirm
     confirmSession,
+    // Receipt
+    receipt, clearReceipt,
   }
 
   return (

@@ -157,11 +157,13 @@ TYPOGRAPHY IS NON-NEGOTIABLE.
 
 ## Exact font choices for Syntax & Sip
 
-**Display font:** `"Waghu WAGHU Bold"`
+**Display font:** `"Fredoka"` (weight 700) — loaded from Google Fonts
 — Used for: hero headlines, major editorial headings, section titles, large uppercase statements, pull-quotes, decorative step numbers, and all `--font-display` references in CSS.
 
-**Body / UI font:** `"Coffee Morning Sans"`
+**Body / UI font:** `"Coffee Morning Sans"` — self-hosted
 — Used for: navigation links, body copy, descriptions, labels, buttons, prices, captions, metric values, form inputs, and all `--font-body` references in CSS.
+
+> **Previous display font:** Waghu WAGHU Bold (font file preserved at `src/assets/fonts/WAGHU-PersonalUse.otf` but no longer loaded).
 
 These fonts must be loaded and applied exactly as named. No substitution, approximation, or silent fallback is permitted.
 
