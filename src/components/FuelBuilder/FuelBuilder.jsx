@@ -38,6 +38,8 @@ export default function FuelBuilder({ confirmedDrink, onConfirm }) {
 
   function handleAddToOrder() {
     onConfirm(draft)
+    // Reset draft so user can build a fresh second drink
+    setDraft(DEFAULT_DRAFT)
     setConfirmed(true)
     setTimeout(() => setConfirmed(false), 2500)
   }

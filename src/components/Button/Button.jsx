@@ -44,7 +44,7 @@ function Button({
 
   // Default: <button>
   return (
-    <button type="button" className={className} onClick={onClick} {...rest}>
+    <button type={rest.type || 'button'} className={className} onClick={onClick} {...rest}>
       {children}
     </button>
   )

@@ -6,8 +6,7 @@ import './Fuel.css'
 
 export default function Fuel() {
   const {
-    cart, confirmedDrink, confirmDrink,
-    removeFromCart, updateCartQty, clearCart,
+    cart, addToCart, removeFromCart, updateCartQty, clearCart,
   } = useSession()
 
   // Cart total
@@ -28,8 +27,8 @@ export default function Fuel() {
       {/* ── Builder ── */}
       <div className="fuel-page__builder">
         <FuelBuilder
-          confirmedDrink={confirmedDrink}
-          onConfirm={confirmDrink}
+          confirmedDrink={null}
+          onConfirm={addToCart}
         />
       </div>
 

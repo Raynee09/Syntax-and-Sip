@@ -83,18 +83,12 @@ export function SessionProvider({ children }) {
   }
 
   // Legacy compat — keep single confirmedDrink for FuelBuilder component
-  // We read the first cart item as "confirmedDrink" for the existing builder
-  const confirmedDrink = cart.length > 0 ? cart[0].drinkConfig : null
+  // We read the last cart item's config so the builder can seed from it
+  const confirmedDrink = cart.length > 0 ? cart[cart.length - 1].drinkConfig : null
 
   function confirmDrink(drinkConfig) {
-    // Add to cart if cart is empty, otherwise replace first item
-    if (cart.length === 0) {
-      addToCart(drinkConfig)
-    } else {
-      const updated = [...cart]
-      updated[0] = { ...updated[0], drinkConfig }
-      setCart(updated)
-    }
+    // Always add as a new independent cart item
+    addToCart(drinkConfig)
   }
 
   function clearDrink() {

@@ -227,7 +227,7 @@ export default function Space() {
                   {formError && <p className="booking-form__error">{formError}</p>}
 
                   <div className="booking-form__actions">
-                    <Button variant="primary" as="button">Review Booking →</Button>
+                    <Button variant="primary" type="submit">Review Booking →</Button>
                     <Button variant="ghost" onClick={handleCancelForm}>Cancel</Button>
                   </div>
                 </form>
