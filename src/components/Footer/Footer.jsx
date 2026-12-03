@@ -5,7 +5,6 @@ const footerLinks = [
   { label: 'Space', to: '/space' },
   { label: 'Fuel',  to: '/fuel'  },
   { label: 'Squad', to: '/squad' },
-  { label: 'Story', to: '/story' },
 ]
 
 function Footer() {

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useSession } from '../../context/SessionContext.jsx'
 import SquadMember from '../../components/SquadMember/SquadMember.jsx'
 import BillSplitter from '../../components/BillSplitter/BillSplitter.jsx'
-import EmptyState from '../../components/EmptyState/EmptyState.jsx'
 import Button from '../../components/Button/Button.jsx'
 import './Squad.css'
 
@@ -19,13 +18,13 @@ export default function Squad() {
 
   if (!squad) {
     return (
-      <main className="squad-page">
+      <main className="squad-page squad-page--no-session">
         <div className="squad-page__header">
           <h1 className="squad-page__heading">STUDY TOGETHER</h1>
           <p className="squad-page__intro">Create a session or join an existing one.</p>
         </div>
         <div className="squad-page__start">
-          <div className="squad-page__start-block">
+          <div className="squad-page__start-block squad-page__panel">
             <label className="squad-page__input-label" htmlFor="create-name">Session name</label>
             <input
               id="create-name"
@@ -43,7 +42,7 @@ export default function Squad() {
 
           <div className="squad-page__divider">or</div>
 
-          <div className="squad-page__start-block">
+          <div className="squad-page__start-block squad-page__panel">
             <label className="squad-page__input-label" htmlFor="join-name">Join by session name</label>
             <input
               id="join-name"
@@ -78,33 +77,41 @@ export default function Squad() {
       <div className="squad-page__layout">
         {/* Left: members */}
         <div className="squad-page__members-col">
-          {!hasMembers && (
-            <EmptyState
-              icon="☕"
-              heading="No members yet."
-              message="Add the first person to your squad."
-            />
-          )}
-
-          {squad.members.map(member => (
-            <SquadMember
-              key={member.id}
-              member={member}
-              onRemove={removeMember}
-              onUpdateName={updateMemberName}
-              onUpdateDrink={updateMemberDrink}
-              onUpdateSeat={updateMemberSeat}
-            />
-          ))}
-
-          {squad.members.length < 8 && (
-            <button
-              type="button"
-              className="squad-page__add-btn"
-              onClick={() => addMember('New Member')}
-            >
-              + Add Member
-            </button>
+          {!hasMembers ? (
+            <div className="squad-page__empty-state">
+              <p className="squad-page__empty-icon">☕</p>
+              <p className="squad-page__empty-heading">No members yet.</p>
+              <p className="squad-page__empty-msg">Add the first person to your squad.</p>
+              <button
+                type="button"
+                className="squad-page__add-btn"
+                onClick={() => addMember('New Member')}
+              >
+                + ADD FIRST MEMBER
+              </button>
+            </div>
+          ) : (
+            <>
+              {squad.members.map(member => (
+                <SquadMember
+                  key={member.id}
+                  member={member}
+                  onRemove={removeMember}
+                  onUpdateName={updateMemberName}
+                  onUpdateDrink={updateMemberDrink}
+                  onUpdateSeat={updateMemberSeat}
+                />
+              ))}
+              {squad.members.length < 8 && (
+                <button
+                  type="button"
+                  className="squad-page__add-btn"
+                  onClick={() => addMember('New Member')}
+                >
+                  + ADD MEMBER
+                </button>
+              )}
+            </>
           )}
         </div>
 

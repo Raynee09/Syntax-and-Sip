@@ -251,7 +251,6 @@ export default function Home() {
           <p className="story-split__desc">
             We kept looking for a place where we could settle in for four hours and actually get things done. Not a library. Not a loud bar. Somewhere that understood both the coffee and the code. So we built it.
           </p>
-          <Link to="/story" className="story-split__cta">READ OUR STORY</Link>
         </div>
 
       </section>

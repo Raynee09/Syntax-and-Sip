@@ -7,7 +7,6 @@ const navLinks = [
   { label: 'SPACE', to: '/space' },
   { label: 'FUEL',  to: '/fuel'  },
   { label: 'SQUAD', to: '/squad' },
-  { label: 'STORY', to: '/story' },
 ]
 
 function Navbar() {

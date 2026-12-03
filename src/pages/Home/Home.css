@@ -823,31 +823,6 @@
   max-width: 400px;
 }
 
-/* Rounded cream button with dark text */
-.story-split__cta {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: var(--size-small);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-espresso);
-  background-color: var(--color-cream);
-  padding: 13px 32px;
-  border-radius: 100px;
-  text-decoration: none;
-  align-self: flex-start;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.story-split__cta:hover {
-  background-color: var(--color-soft-beige);
-}
-
-.story-split__cta:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
 @media (max-width: 1023px) {
   .story-split { grid-template-columns: 1fr; }
   .story-split__photo { min-height: 280px; }

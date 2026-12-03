@@ -7,7 +7,6 @@ import Space    from './pages/Space/Space.jsx'
 import Fuel     from './pages/Fuel/Fuel.jsx'
 import Squad    from './pages/Squad/Squad.jsx'
 import Checkout from './pages/Checkout/Checkout.jsx'
-import Story    from './pages/Story/Story.jsx'
 
 function App() {
   return (
@@ -20,7 +19,6 @@ function App() {
         <Route path="/fuel"     element={<Fuel />} />
         <Route path="/squad"    element={<Squad />} />
         <Route path="/checkout" element={<Checkout />} />
-        <Route path="/story"    element={<Story />} />
       </Routes>
 
       <Footer />

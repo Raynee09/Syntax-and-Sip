@@ -27,8 +27,6 @@ export default function FuelBuilder({ confirmedDrink, onConfirm }) {
 
   const metrics = calculateDrinkMetrics(draft)
   const base    = drinks.find(d => d.id === draft.baseId) || drinks[0]
-  const milk    = milkOptions.find(m => m.id === draft.milkId)
-  const hasMilk = milk && milk.id !== 'none'
 
   function setBase(id)       { setDraft(d => ({ ...d, baseId: id, milkId: d.milkId, sweetnessId: d.sweetnessId, syrupIds: d.syrupIds, extraIds: d.extraIds })) }
   function setMilk(id)       { setDraft(d => ({ ...d, milkId: id })) }
@@ -49,9 +47,7 @@ export default function FuelBuilder({ confirmedDrink, onConfirm }) {
       {/* ── Right column: visual + metrics ── */}
       <div className="fuel-builder__result">
         <DrinkVisual
-          drinkColor={base.color}
-          hasMilk={hasMilk}
-          drinkName={base.name}
+          draft={draft}
         />
         <div className="fuel-builder__drink-name">{base.name}</div>
         <MetricsPanel
